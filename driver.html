@@ -167,7 +167,7 @@ function render(force){
    if(b.status=="customer_on_board")btn=cameraBox('destination',id,code,"TAKE FOTO DULU → I'M AT DESTINATION");
    if(b.status=="no_show_reported")btn=`<div class=waitBox>🚨 Laporan No Show terkirim ${jam(b.noShowReportedAt)}<br>⏳ Menunggu persetujuan Admin<br><small>Jangan tinggalkan lokasi sebelum Admin setujui</small></div>`;
   }
-  html+=`<div class=card><div class=code>#${code}</div><b>${b.name}</b> - $${b.price} USD<br>${b.route} • ${b.vehicle}<br>${b.hotel||''}<br>${b.date} | ${b.flight||''}
+  html+=`<div class=card><div class=code>#${code}</div><b>${b.name}</b> <b>${b.name}</b><br><br>${b.route} • ${b.vehicle}<br>${b.hotel||''}<br>${b.date} | ${b.flight||''}
   <div class=step>${LABEL[b.status]||b.status}</div>
   <div class=timeline>▶️ Start: ${jam(b.startedAt)}<br>📍 I'm at pickup: ${jam(b.arrivedPickupAt)}<br>🧳 Customer pick up: ${jam(b.pickedUpAt)}<br>🚗 Ride progress: ${jam(b.rideProgressAt)}<br>🏁 I'm at destination: ${jam(b.arrivedDestinationAt)}</div>
   <div class=photos><div>${b.pickupPhoto?`<small><b>Foto Pickup</b></small><img src="${b.pickupPhoto}">`:""}</div><div>${b.destinationPhoto?`<small><b>Foto Destination</b></small><img src="${b.destinationPhoto}">`:""}</div></div>
