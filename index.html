@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Drive Cab Bali</title>
+<link rel="icon" href="/logo.png" type="image/png">
+<style>*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#fff8ec;color:#2b1a12}header{background:linear-gradient(135deg,#7c2d12,#ea580c 55%,#f59e0b);color:#fff;padding:28px 16px 22px;text-align:center;position:relative}header h1{margin:0;font-size:34px}header h1 span{color:#fde68a}.lang{position:absolute;right:12px;top:12px}.lang button{padding:6px 10px;border:1px solid #fff;background:transparent;color:#fff;border-radius:20px;font-weight:700;cursor:pointer}.lang button.active{background:#fff;color:#9a3412}.wrap{max-width:620px;margin:16px auto 30px;padding:0 12px}.search{background:#fff;border:3px solid #f59e0b;border-radius:16px;padding:12px;box-shadow:0 14px 30px rgba(0,0,0,.15)}.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:12px}.tab{padding:11px 4px;border:2px solid #fed7aa;background:#fff7ed;border-radius:11px;font-weight:800;font-size:12px;cursor:pointer;text-align:center}.tab.active{background:#ea580c;color:#fff}label{font-size:11px;font-weight:700;color:#9a3412;text-transform:uppercase}select,input{width:100%;padding:13px;margin:5px 0 10px;border:1px solid #fed7aa;border-radius:11px;font-size:15px;background:#fff}.card{background:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 8px 22px rgba(0,0,0,.08)}.option{border:2px solid #ffedd5;border-radius:14px;padding:14px;margin-top:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.option.active{border-color:#ea580c;background:#fff7ed}.option small{color:#78716c}.optprice{font-size:20px;font-weight:900;color:#9a3412}.price{font-size:36px;font-weight:900;color:#9a3412}button.main{width:100%;padding:16px;background:#16a34a;border:0;color:#fff;border-radius:13px;font-size:17px;font-weight:900;cursor:pointer}.note{background:#fff7ed;border-left:4px solid #f59e0b;padding:12px;border-radius:10px;font-size:13px}#successBox{display:none;background:#dcfce7;border:2px solid #16a34a;border-radius:14px;padding:16px;text-align:center;margin-top:14px}.code{font-size:38px;font-weight:900;letter-spacing:4px;color:#14532d}.waBtn{display:block;background:#25d366;color:#fff;text-decoration:none;padding:16px;border-radius:13px;font-weight:900;font-size:16px;margin-top:12px}</style></head>
+<body>
+<header><div class="lang"><button id="btnEN" class="active" onclick="setLang('en')">EN</button> <button id="btnID" onclick="setLang('id')">ID</button></div>
+<div style="font-size:28px">🌺 🛕 🌴</div><h1>DRIVE <span>CAB</span> BALI</h1><div>Bali Airport Transfer • Ngurah Rai (DPS)</div></header>
+<div class="wrap">
+<div class="search"><div class="tabs">
+<div class="tab active" id="tab1" onclick="setTrip('airport-hotel',this)">✈️ Airport<br>→ Hotel</div>
+<div class="tab" id="tab2" onclick="setTrip('hotel-airport',this)">🏨 Hotel<br>→ Airport</div>
+<div class="tab" id="tab3" onclick="setTrip('hotel-hotel',this)">🏨 Hotel<br>→ Hotel</div></div>
+<div id="fromBox"></div><div id="toBox"></div>
+<label>Pick-up date & time</label><input type="datetime-local" id="pickDate"></div>
+<div class="card"><h3 style="margin:0" id="ltitle">Choose your car</h3>
+<div class="option active" onclick="setPax('standard',this)"><div><b>🚗 Standard</b><br><small>👥 1 - 4 passengers • 🧳 + luggage</small></div><div class="optprice" id="priceStandard"></div></div>
+<div class="option" onclick="setPax('van',this)"><div><b>🚐 Van</b><br><small>👥 1 - 5 passengers • 🧳 + 5 luggage</small></div><div class="optprice" id="priceVan"></div></div>
+<div class="option" onclick="setPax('minibus',this)"><div><b>🚌 Minibus</b><br><small>👥 6 - 10 passengers • 🧳 + 10 luggage</small></div><div class="optprice" id="priceMinibus"></div></div></div>
+<div class="card"><h3 style="margin:0">Add your flight ✈️</h3><input id="flightNo" placeholder="Flight number, e.g. GA123">
+<label>Guest name</label><input id="guestName" placeholder="Guest name">
+<label>WhatsApp</label><input id="guestWa" placeholder="+61xxx / +62812xxx">
+<label>Payment</label><select id="payMethod"><option>Pay to Driver (Cash USD)</option><option>Bank Transfer</option><option>Pay at Hotel / Villa</option></select>
+<div class="price" id="totalPrice"></div><div id="detail" style="color:#78716c"></div><br>
+<div class="note">🌺 Includes toll, parking, meet & greet, 60 min waiting at airport. Pay cash USD to driver.</div><br>
+<button class="main" id="btnBook" onclick="book()">Book Now →</button>
+<div id="successBox">✅ <b>Booking successful!</b><br>Your booking code:<div class="code" id="bookingCodeText"></div>
+<small>Please send this code to us on WhatsApp so we can confirm your driver.</small>
+<a id="waSendBtn" class="waBtn" target="_blank">💬 SEND BOOKING CODE VIA WHATSAPP</a></div>
+<div style="text-align:center;font-size:12px;color:#999;margin-top:10px">Admin +62 812-2784-1704</div></div></div>
+<script>
+const base={Kuta:{Avanza:10,Innova:13,Hiace:23},Seminyak:{Avanza:12,Innova:15,Hiace:25},Canggu:{Avanza:16,Innova:20,Hiace:33},Ubud:{Avanza:23,Innova:27,Hiace:40},"Nusa Dua":{Avanza:16,Innova:20,Hiace:33},Sanur:{Avanza:13,Innova:17,Hiace:30}};
+let AREAS=Object.keys(base);
+let PRICES={"airport-hotel":JSON.parse(JSON.stringify(base)),"hotel-airport":JSON.parse(JSON.stringify(base)),"hotel-hotel":JSON.parse(JSON.stringify(base))};
+let pax='standard',trip='airport-hotel';
+const MAP={'standard':'Avanza','van':'Innova','minibus':'Hiace'};
+const PAXLABEL={'standard':'Standard 1-4 passengers','van':'Van 1-5 passengers','minibus':'Minibus 6-10 passengers'};
+function areaOptions(sel){return AREAS.map(a=>`<option ${a==sel?'selected':''}>${a}</option>`).join('');}
+function setLang(l){btnEN.classList.toggle('active',l=='en');btnID.classList.toggle('active',l=='id');ltitle.innerText=l=='en'?'Choose your car':'Pilih mobil kamu';btnBook.innerText=l=='en'?'Book Now →':'Pesan Sekarang →';}
+function setTrip(t,el){const oldFrom=document.getElementById('fromArea')?.value,oldTo=document.getElementById('toArea')?.value;
+ const oldFromHotel=document.getElementById('fromHotel')?.value||'',oldToHotel=document.getElementById('toHotel')?.value||'';
+ trip=t;if(el){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');}
+ if(t=='airport-hotel'){fromBox.innerHTML='<label>Pick-up</label><input value="✈️ Bali Airport (DPS)" readonly>';toBox.innerHTML=`<label>Destination area</label><select id="toArea">${areaOptions(oldTo)}</select><input id="toHotel" placeholder="Hotel / villa & address" value="${oldToHotel}">`;}
+ if(t=='hotel-airport'){fromBox.innerHTML=`<label>Pick-up area</label><select id="fromArea">${areaOptions(oldFrom)}</select><input id="fromHotel" placeholder="Hotel / villa & address" value="${oldFromHotel}">`;toBox.innerHTML='<label>Destination</label><input value="✈️ Bali Airport (DPS)" readonly>';}
+ if(t=='hotel-hotel'){fromBox.innerHTML=`<label>Pick-up area</label><select id="fromArea">${areaOptions(oldFrom)}</select><input id="fromHotel" placeholder="Pick-up hotel" value="${oldFromHotel}">`;toBox.innerHTML=`<label>Destination area</label><select id="toArea">${areaOptions(oldTo)}</select><input id="toHotel" placeholder="Destination hotel" value="${oldToHotel}">`;}
+ document.querySelectorAll('#fromArea,#toArea').forEach(s=>s.onchange=calc);calc();}
+function priceFor(key){const P=PRICES[trip];const get=a=>(P[a]||{Avanza:20,Innova:25,Hiace:40})[key];
+ if(trip=='airport-hotel')return get(document.getElementById('toArea').value);
+ if(trip=='hotel-airport')return get(document.getElementById('fromArea').value);
+ return Math.max(get(document.getElementById('fromArea').value),get(document.getElementById('toArea').value));}
+function routeText(){if(trip=='airport-hotel')return 'Airport → '+document.getElementById('toArea').value;if(trip=='hotel-airport')return document.getElementById('fromArea').value+' → Airport';return document.getElementById('fromArea').value+' → '+document.getElementById('toArea').value;}
+function setPax(p,el){pax=p;document.querySelectorAll('.option').forEach(x=>x.classList.remove('active'));el.classList.add('active');calc();}
+function calc(){priceStandard.innerText='$'+priceFor('Avanza');priceVan.innerText='$'+priceFor('Innova');priceMinibus.innerText='$'+priceFor('Hiace');totalPrice.innerText='$'+priceFor(MAP[pax])+' USD';detail.innerText=PAXLABEL[pax]+' • '+routeText();}
+setTrip('airport-hotel',document.getElementById('tab1'));
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,addDoc,serverTimestamp,doc,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp({apiKey:"AIzaSyCawdJZZVMOTPyBa43eWTMIMOCgQ9H1s",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"}));
+onSnapshot(doc(db,"settings","pricesTrip"),s=>{if(s.exists()){if(s.data().prices)PRICES=s.data().prices;if(s.data().areas)AREAS=s.data().areas;setTrip(trip,document.querySelector('.tab.active'));}});
+window.book=async()=>{
+ const fh=document.getElementById('fromHotel')?.value||'Bali Airport (DPS)';
+ const th=document.getElementById('toHotel')?.value||'Bali Airport (DPS)';
+ const gn=document.getElementById('guestName').value.trim(),gw=document.getElementById('guestWa').value.trim(),gd=document.getElementById('pickDate').value;
+ if(!gn)return alert("Fill Guest name");if(!gw)return alert("Fill WhatsApp");if(!gd)return alert("Fill Pick-up date & time");if(!fh||!th)return alert("Fill Hotel");
+ const bookingCode=String(Math.floor(10000000+Math.random()*90000000));
+ const price=priceFor(MAP[pax]);
+ btnBook.innerText="Saving...";btnBook.disabled=true;
+ try{await addDoc(collection(db,"bookings"),{bookingCode,trip,route:routeText(),fromHotel:fh,toHotel:th,hotel:fh+' → '+th,passengers:PAXLABEL[pax],vehicle:PAXLABEL[pax],price,currency:"USD",pay:document.getElementById('payMethod').value,name:gn,wa_tamu:gw,date:gd,flight:document.getElementById('flightNo').value,status:"new",driver:"",createdAt:serverTimestamp()});
+ bookingCodeText.innerText=bookingCode;
+ const text=`Hello DRIVE CAB BALI, my booking code is ${bookingCode}\nName: ${gn}\nRoute: ${routeText()}\nHotel: ${fh} -> ${th}\nDate: ${gd}\nFlight: ${document.getElementById('flightNo').value||'-'}\nCar: ${PAXLABEL[pax]}\nPrice: $${price} USD`;
+ waSendBtn.href="https://wa.me/6281227841704?text="+encodeURIComponent(text);
+ successBox.style.display="block";successBox.scrollIntoView({behavior:"smooth"});
+ }catch(e){alert(e.message);}
+ btnBook.innerText="Book Now →";btnBook.disabled=false;};
+</script></body></html>
