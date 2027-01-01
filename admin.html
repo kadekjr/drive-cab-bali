@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin DRIVE CAB</title>
+<link rel="icon" href="/logo.png" type="image/png">
+<style>body{font-family:Arial;margin:0;background:#f6f8fb;padding:16px}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}select,input{padding:9px;border:1px solid #ddd;border-radius:9px}button{padding:9px 12px;border:0;border-radius:9px;font-weight:700;cursor:pointer}.assign{background:#0ea5e9;color:#fff}.ok{background:#22c55e;color:#fff}.del{background:#fee2e2;color:#dc2626}.routeBtn{background:#7c3aed;color:#fff}.badge{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#fef3c7}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pricegrid{display:grid;grid-template-columns:130px 1fr 1fr 1fr;gap:6px;font-size:13px;margin-bottom:14px}.pricegrid input{width:100%}.areaTag{display:inline-flex;gap:6px;background:#fff7ed;border:1px solid #fed7aa;padding:7px 10px;border-radius:20px;margin:4px;font-weight:700}.areaTag button{background:#dc2626;color:#fff;padding:2px 8px;border-radius:20px}iframe{width:100%;height:220px;border:0;border-radius:12px;margin-top:10px}.timeline{background:#f8fafc;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.6}.code{font-size:20px;font-weight:900;letter-spacing:2px;color:#9a3412}.alertBox{background:#fef2f2;border:2px solid #dc2626;color:#991b1b;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:700;font-size:13px;line-height:1.5}.photos{display:flex;gap:10px;margin-top:8px}.photoItem{width:92px;text-align:center;font-size:11px;font-weight:700}.photoItem img{width:92px;height:68px;object-fit:cover;border-radius:9px;cursor:pointer;display:block}.photoItem a{color:#2563eb;text-decoration:none}.noPhoto{width:92px;height:68px;border:1px dashed #ccc;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;text-align:center}</style></head>
+<body><h2>Panel Admin DRIVE CAB</h2>
+<div class="card"><h3>📍 AREA TUJUAN</h3><div id="areaList"></div><div class="row"><input id="newArea" placeholder="Area baru: Uluwatu" style="flex:1"><button class="ok" onclick="addArea()">+ TAMBAH AREA</button></div></div>
+<div class="card"><h3>💵 UBAH HARGA USD</h3><div id="priceBox"></div><button class="ok" style="width:100%" onclick="savePrices()">SIMPAN SEMUA HARGA</button><div id="msg"></div></div>
+<h3>👨‍✈️ Driver</h3><div id="drivers"></div><h3>📋 Booking & Live Location</h3><div id="list"></div>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,deleteDoc,setDoc,getDoc,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const db=getFirestore(initializeApp({apiKey:"AIzaSyCawdJZZVMOTPyBa43eWTMIMOCgQ9H1s",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"}));
+const COLS=[["Avanza","🚗 Standard 1-4"],["Innova","🚐 Van 1-5"],["Hiace","🚌 Minibus 6-10"]];
+const TRIPS=[["airport-hotel","✈️ Airport → Hotel"],["hotel-airport","🏨 Hotel → Airport"],["hotel-hotel","🏨 Hotel → Hotel"]];
+const LABEL={new:"🆕 Booking baru",assigned:"👨‍✈️ Di-assign, belum start",on_the_way:"▶️ Menuju jemput",arrived_pickup:"📍 I'M AT PICKUP",customer_picked_up:"🧳 CUSTOMER PICK UP",customer_on_board:"🚗 RIDE PROGRESS",selesai:"✅ I'M AT DESTINATION"};
+let AREAS=["Kuta","Seminyak","Canggu","Ubud","Nusa Dua","Sanur"];
+const base={Kuta:{Avanza:10,Innova:13,Hiace:23},Seminyak:{Avanza:12,Innova:15,Hiace:25},Canggu:{Avanza:16,Innova:20,Hiace:33},Ubud:{Avanza:23,Innova:27,Hiace:40},"Nusa Dua":{Avanza:16,Innova:20,Hiace:33},Sanur:{Avanza:13,Innova:17,Hiace:30}};
+let PRICES={"airport-hotel":JSON.parse(JSON.stringify(base)),"hotel-airport":JSON.parse(JSON.stringify(base)),"hotel-hotel":JSON.parse(JSON.stringify(base))};
+let approvedDrivers=[],bookings=[];
+function render(){TRIPS.forEach(([t])=>AREAS.forEach(a=>{if(!PRICES[t][a])PRICES[t][a]={Avanza:20,Innova:25,Hiace:40};}));
+ areaList.innerHTML=AREAS.map(a=>`<span class=areaTag>${a} <button onclick="delArea('${a}')">×</button></span>`).join("");
+ priceBox.innerHTML=TRIPS.map(([trip,label])=>`<h4>${label}</h4><div class=pricegrid><b>Area $</b>${COLS.map(c=>`<b>${c[1]}</b>`).join("")}${AREAS.map(r=>`<b>${r}</b>`+COLS.map(c=>`<input type=number data-trip="${trip}" data-area="${r}" data-col="${c[0]}" value="${PRICES[trip][r][c[0]]}">`).join("")).join("")}</div>`).join("");}
+async function saveAll(){document.querySelectorAll('#priceBox input').forEach(i=>PRICES[i.dataset.trip][i.dataset.area][i.dataset.col]=Number(i.value)||0);await setDoc(doc(db,"settings","pricesTrip"),{prices:PRICES,areas:AREAS});}
+window.savePrices=async()=>{await saveAll();msg.innerText="✅ Tersimpan";};
+window.addArea=async()=>{const a=newArea.value.trim();if(!a||AREAS.includes(a))return alert("Area kosong/sudah ada");AREAS.push(a);newArea.value="";render();await saveAll();};
+window.delArea=async a=>{if(confirm("Hapus "+a+"?")){AREAS=AREAS.filter(x=>x!=a);render();await saveAll();}};
+(async()=>{const s=await getDoc(doc(db,"settings","pricesTrip"));if(s.exists()){PRICES=s.data().prices||PRICES;AREAS=s.data().areas||AREAS;}render();})();
+function ago(ts){if(!ts)return "";const s=Math.floor((Date.now()-ts)/1000);return s<60?s+" detik lalu":Math.floor(s/60)+" menit lalu";}
+function jam(ts){return ts?new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"-";}
+function jarakMeter(lat1,lng1,lat2,lng2){if(lat1==null||lat2==null)return null;const R=6371000,dLat=(lat2-lat1)*Math.PI/180,dLng=(lng2-lng1)*Math.PI/180;const a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;return Math.round(2*R*Math.asin(Math.sqrt(a)));}
+function warnings(b,hashCount){
+ const w=[];
+ if(b.pickupPhoto&&b.pickupPhotoSource!="in-app-camera")w.push("⚠️ Foto pickup bukan dari kamera app");
+ if(b.destinationPhoto&&b.destinationPhotoSource!="in-app-camera")w.push("⚠️ Foto destination bukan dari kamera app");
+ if(b.pickupPhotoHash&&hashCount[b.pickupPhotoHash]>1)w.push("🚨 Foto pickup sama pernah dipakai");
+ if(b.destinationPhotoHash&&hashCount[b.destinationPhotoHash]>1)w.push("🚨 Foto destination sama pernah dipakai");
+ if(b.pickupPhoto&&b.pickupLat==null)w.push("⚠️ GPS foto pickup tidak ada");
+ if(b.destinationPhoto&&b.destinationLat==null)w.push("⚠️ GPS foto destination tidak ada");
+ if(b.startedAt&&b.arrivedPickupAt&&b.arrivedPickupAt-b.startedAt<120000)w.push("⚠️ I'm at Pickup < 2 menit setelah START");
+ if(b.pickedUpAt&&b.completedAt&&b.completedAt-b.pickedUpAt<120000)w.push("⚠️ Complete < 2 menit setelah tamu naik");
+ const d=jarakMeter(b.pickupLat,b.pickupLng,b.destinationLat,b.destinationLng);
+ if(d!==null&&d<100&&b.pickupPhoto&&b.destinationPhoto)w.push("⚠️ Titik foto pickup & destination sama ("+d+" m)");
+ return w;
+}
+function thumb(label,photo,fileName){
+ if(!photo)return `<div class=photoItem><div class=noPhoto>Belum<br>foto</div>${label}</div>`;
+ return `<div class=photoItem><img src="${photo}" onclick="window.open(this.src)">${label}<br><a download="${fileName}" href="${photo}">⬇️ download</a></div>`;
+}
+onSnapshot(collection(db,"drivers"),snap=>{approvedDrivers=[];let html="";
+ snap.forEach(d=>{const x=d.data();if(x.status=="approved")approvedDrivers.push(x.name);
+ html+=`<div class=card><b>${x.name}</b> <span class=badge>${x.status}</span><br>📱 ${x.wa} • 🚗 ${x.car} ${x.color||''} ${x.year||''} ${x.plate||''}
+ ${x.lat?`<br>📍 ${ago(x.locationUpdatedAt)} - <a target=_blank href="https://www.google.com/maps?q=${x.lat},${x.lng}">Google Maps</a>`:""}
+ ${x.simPhoto?`<div class=photos><div class=photoItem><img src="${x.simPhoto}" onclick="window.open(this.src)">Foto SIM<br><a download="SIM-${x.name}.jpg" href="${x.simPhoto}">⬇️ download</a></div></div>`:""}
+ <div class=row>${x.status=="pending"?`<button class=ok onclick="setDriver('${d.id}','approved')">✅ TERIMA</button><button class=del onclick="setDriver('${d.id}','rejected')">❌ REJECT</button>`:""}<button class=del onclick="delDriver('${d.id}')">Hapus</button></div></div>`;});
+ drivers.innerHTML=html;renderBookings();});
+onSnapshot(query(collection(db,"bookings"),orderBy("createdAt","desc")),snap=>{bookings=snap.docs;renderBookings();});
+function renderBookings(){
+ const hashCount={};
+ bookings.forEach(d=>{const b=d.data();[b.pickupPhotoHash,b.destinationPhotoHash].forEach(h=>{if(h)hashCount[h]=(hashCount[h]||0)+1;});});
+ const scrollY=window.scrollY;
+ let html=bookings.length?"":"<div class=card>Belum ada booking</div>";
+ bookings.forEach(d=>{const b=d.data(),id=d.id,code=b.bookingCode||'--------';
+ const opt=approvedDrivers.map(n=>`<option ${b.driver==n?'selected':''}>${n}</option>`).join('');
+ const w=warnings(b,hashCount);
+ html+=`<div class=card><span class=code>#${code}</span> <b>${b.name}</b> <span class=badge>${LABEL[b.status]||b.status}${b.driver?' - '+b.driver:''}</span><br>
+ ${b.route} • ${b.vehicle} • <b>$${b.price} USD</b><br><small>${b.hotel||''}<br>WA ${b.wa_tamu} | ${b.date} | ${b.flight||''}</small>
+ ${w.length?`<div class=alertBox>🚨 Mencurigakan:<br>${w.join("<br>")}</div>`:""}
+ <div class=timeline>▶️ ${jam(b.startedAt)} • 📍 Pickup ${jam(b.arrivedPickupAt)} • 🧳 ${jam(b.pickedUpAt)} • 🚗 ${jam(b.rideProgressAt)} • 🏁 ${jam(b.arrivedDestinationAt)}</div>
+ <div class=photos>${thumb("📸 Pickup",b.pickupPhoto,"pickup-"+code+".jpg")}${thumb("📸 Destination",b.destinationPhoto,"destination-"+code+".jpg")}</div>
+ ${b.lat&&b.status!="selesai"?`<div style="margin-top:8px;font-weight:700;color:green;font-size:13px">📍 Driver ${ago(b.locationUpdatedAt)}</div><iframe src="https://www.google.com/maps?q=${b.lat},${b.lng}&output=embed"></iframe>`:""}
+ <div class=row><button class=routeBtn onclick="viewRoute('${id}')">🗺️ RUTE HISTORY</button><select id="drv-${id}"><option value="">-- Driver --</option>${opt}</select><button class=assign onclick="assignDriver('${id}')">Assign</button><button class=del onclick="del('${id}')">Hapus</button></div>
+ <div id="routeInfo-${id}" style="font-size:13px;margin-top:6px"></div></div>`;});
+ list.innerHTML=html;window.scrollTo(0,scrollY);
+}
+window.viewRoute=async id=>{const info=document.getElementById('routeInfo-'+id);info.innerText="Memuat history...";
+ const s=await getDocs(query(collection(db,"bookings",id,"track"),orderBy("t","asc")));
+ if(s.empty){info.innerText="Belum ada history.";return;}
+ const pts=s.docs.map(d=>d.data());info.innerHTML=`History: <b>${pts.length} titik</b>, ${jam(pts[0].t)} - ${jam(pts[pts.length-1].t)}`;
+ const step=Math.max(1,Math.floor(pts.length/23)),sample=pts.filter((_,i)=>i%step==0);
+ const origin=pts[0].lat+","+pts[0].lng,dest=pts[pts.length-1].lat+","+pts[pts.length-1].lng;
+ const way=sample.slice(1,-1).map(p=>p.lat+","+p.lng).join("|");
+ window.open(`https://www.google.com/maps/dir/?api=1&origin=${origin}&destination=${dest}${way?"&waypoints="+encodeURIComponent(way):""}&travelmode=driving`,"_blank");};
+window.setDriver=async(id,st)=>updateDoc(doc(db,"drivers",id),{status:st});
+window.delDriver=async id=>{if(confirm("Hapus driver?"))await deleteDoc(doc(db,"drivers",id));};
+window.assignDriver=async id=>{const driver=document.getElementById('drv-'+id).value;if(!driver)return alert("Pilih driver");await updateDoc(doc(db,"bookings",id),{driver,status:"assigned"});};
+window.del=async id=>{if(confirm("Hapus booking?"))await deleteDoc(doc(db,"bookings",id));};
+</script></body></html>
