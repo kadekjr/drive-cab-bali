@@ -1,14 +1,49 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin DRIVE CAB</title>
 <link rel="icon" href="/logo.png" type="image/png">
-<style>body{font-family:Arial;margin:0;background:#f6f8fb;padding:16px}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}select,input{padding:9px;border:1px solid #ddd;border-radius:9px}button{padding:9px 12px;border:0;border-radius:9px;font-weight:700;cursor:pointer}.assign{background:#0ea5e9;color:#fff}.ok{background:#22c55e;color:#fff}.del{background:#fee2e2;color:#dc2626}.routeBtn{background:#7c3aed;color:#fff}.badge{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#fef3c7}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pricegrid{display:grid;grid-template-columns:130px 1fr 1fr 1fr;gap:6px;font-size:13px;margin-bottom:14px}.pricegrid input{width:100%}.areaTag{display:inline-flex;gap:6px;background:#fff7ed;border:1px solid #fed7aa;padding:7px 10px;border-radius:20px;margin:4px;font-weight:700}.areaTag button{background:#dc2626;color:#fff;padding:2px 8px;border-radius:20px}iframe{width:100%;height:220px;border:0;border-radius:12px;margin-top:10px}.timeline{background:#f8fafc;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.6}.code{font-size:20px;font-weight:900;letter-spacing:2px;color:#9a3412}.alertBox{background:#fef2f2;border:2px solid #dc2626;color:#991b1b;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:700;font-size:13px;line-height:1.5}.photos{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.photoItem{width:92px;text-align:center;font-size:11px;font-weight:700}.photoItem img{width:92px;height:68px;object-fit:cover;border-radius:9px;cursor:pointer;display:block}.photoItem a{color:#2563eb;text-decoration:none}.noPhoto{width:92px;height:68px;border:1px dashed #ccc;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;text-align:center}.noShowBox{background:#fef2f2;border:3px solid #dc2626;border-radius:12px;padding:12px;margin-top:10px}</style></head>
-<body><h2>Panel Admin DRIVE CAB</h2>
+<style>body{font-family:Arial;margin:0;background:#f6f8fb;padding:16px}.card{background:#fff;border-radius:14px;padding:14px;margin:10px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}select,input{padding:9px;border:1px solid #ddd;border-radius:9px}button{padding:9px 12px;border:0;border-radius:9px;font-weight:700;cursor:pointer}.assign{background:#0ea5e9;color:#fff}.ok{background:#22c55e;color:#fff}.del{background:#fee2e2;color:#dc2626}.routeBtn{background:#7c3aed;color:#fff}.badge{padding:4px 9px;border-radius:20px;font-size:12px;font-weight:700;background:#fef3c7}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pricegrid{display:grid;grid-template-columns:130px 1fr 1fr 1fr;gap:6px;font-size:13px;margin-bottom:14px}.pricegrid input{width:100%}.areaTag{display:inline-flex;gap:6px;background:#fff7ed;border:1px solid #fed7aa;padding:7px 10px;border-radius:20px;margin:4px;font-weight:700}.areaTag button{background:#dc2626;color:#fff;padding:2px 8px;border-radius:20px}iframe{width:100%;height:220px;border:0;border-radius:12px;margin-top:10px}.timeline{background:#f8fafc;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:12px;line-height:1.6}.code{font-size:20px;font-weight:900;letter-spacing:2px;color:#9a3412}.alertBox{background:#fef2f2;border:2px solid #dc2626;color:#991b1b;border-radius:10px;padding:8px 10px;margin-top:8px;font-weight:700;font-size:13px;line-height:1.5}.photos{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}.photoItem{width:92px;text-align:center;font-size:11px;font-weight:700}.photoItem img{width:92px;height:68px;object-fit:cover;border-radius:9px;cursor:pointer;display:block}.photoItem a{color:#2563eb;text-decoration:none}.noPhoto{width:92px;height:68px;border:1px dashed #ccc;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#999;font-size:11px;text-align:center}.noShowBox{background:#fef2f2;border:3px solid #dc2626;border-radius:12px;padding:12px;margin-top:10px}#loginBox{max-width:420px;margin:60px auto;text-align:center}#loginBox img{width:130px;height:130px;object-fit:contain}#loginBox input{width:100%;box-sizing:border-box;padding:14px;margin:8px 0}#loginBox button{width:100%;padding:15px;background:#ea580c;color:#fff;font-size:16px}#adminContent{display:none}.passGrid{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}@media(max-width:700px){.passGrid{grid-template-columns:1fr}}</style></head>
+<body>
+<div class="card" id="loginBox"><img src="/logo.png"><h2>🔐 Admin DRIVE CAB</h2>
+<p id="loginHint">Memuat...</p>
+<input id="adminPass" type="password" placeholder="Password Admin" onkeydown="if(event.key=='Enter')adminLogin()">
+<button onclick="adminLogin()">MASUK</button>
+<div id="loginMsg" style="color:#dc2626;font-weight:700;margin-top:10px"></div></div>
+
+<div id="adminContent"><h2>Panel Admin DRIVE CAB <button class="del" onclick="adminLogout()">🔒 Keluar</button></h2>
+<div class="card"><h3>🔐 GANTI PASSWORD ADMIN</h3>
+<div class="passGrid"><input id="oldPass" type="password" placeholder="Password lama"><input id="newPass" type="password" placeholder="Password baru, min 6"><input id="newPass2" type="password" placeholder="Ulangi password baru"><button class="ok" onclick="changeAdminPassword()">GANTI</button></div>
+<div id="passMsg" style="font-weight:700;margin-top:8px"></div></div>
 <div class="card"><h3>📍 AREA TUJUAN</h3><div id="areaList"></div><div class="row"><input id="newArea" placeholder="Area baru: Uluwatu" style="flex:1"><button class="ok" onclick="addArea()">+ TAMBAH AREA</button></div></div>
 <div class="card"><h3>💵 UBAH HARGA USD</h3><div id="priceBox"></div><button class="ok" style="width:100%" onclick="savePrices()">SIMPAN SEMUA HARGA</button><div id="msg"></div></div>
-<h3>👨‍✈️ Driver</h3><div id="drivers"></div><h3>📋 Booking & Live Location</h3><div id="list"></div>
+<h3>👨‍✈️ Driver</h3><div id="drivers"></div><h3>📋 Booking & Live Location</h3><div id="list"></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,deleteDoc,setDoc,getDoc,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const db=getFirestore(initializeApp({apiKey:"AIzaSyCawdJZZVMOTPyBa43eWTMIMOCgQ9H1s",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"}));
+let savedAdminPass=null;
+function unlock(){loginBox.style.display="none";adminContent.style.display="block";sessionStorage.setItem("adminUnlocked","1");}
+(async()=>{
+ const s=await getDoc(doc(db,"settings","admin"));
+ savedAdminPass=s.exists()?s.data().password:null;
+ loginHint.innerText=savedAdminPass?"Masukkan password untuk masuk":"Pertama kali: buat password Admin baru, minimal 6 karakter";
+ if(savedAdminPass&&sessionStorage.getItem("adminUnlocked")=="1")unlock();
+})();
+window.adminLogin=async()=>{
+ const p=adminPass.value;
+ if(!savedAdminPass){
+  if(p.length<6)return loginMsg.innerText="Password minimal 6 karakter";
+  await setDoc(doc(db,"settings","admin"),{password:p});savedAdminPass=p;unlock();alert("✅ Password Admin tersimpan, ingat baik-baik");return;
+ }
+ if(p!==savedAdminPass)return loginMsg.innerText="❌ Password salah";
+ unlock();
+};
+window.adminLogout=()=>{sessionStorage.removeItem("adminUnlocked");location.reload();};
+window.changeAdminPassword=async()=>{
+ if(oldPass.value!==savedAdminPass)return passMsg.innerText="❌ Password lama salah";
+ if(newPass.value.length<6)return passMsg.innerText="❌ Password baru minimal 6 karakter";
+ if(newPass.value!==newPass2.value)return passMsg.innerText="❌ Password baru tidak sama";
+ await setDoc(doc(db,"settings","admin"),{password:newPass.value});savedAdminPass=newPass.value;
+ oldPass.value=newPass.value=newPass2.value="";passMsg.innerText="✅ Password berhasil diganti";
+};
 const COLS=[["Avanza","🚗 Standard 1-4"],["Innova","🚐 Van 1-5"],["Hiace","🚌 Minibus 6-10"]];
 const TRIPS=[["airport-hotel","✈️ Airport → Hotel"],["hotel-airport","🏨 Hotel → Airport"],["hotel-hotel","🏨 Hotel → Hotel"]];
 const LABEL={new:"🆕 Booking baru",assigned:"👨‍✈️ Di-assign, belum start",on_the_way:"▶️ Menuju jemput",arrived_pickup:"📍 I'M AT PICKUP",customer_picked_up:"🧳 CUSTOMER PICK UP",customer_on_board:"🚗 RIDE PROGRESS",no_show_reported:"🚨 LAPORAN NO SHOW",no_show_approved:"🚨 NO SHOW DISETUJUI",selesai:"✅ I'M AT DESTINATION"};
