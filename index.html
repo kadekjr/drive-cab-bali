@@ -71,4 +71,4 @@ window.book=async()=>{
  successBox.style.display="block";successBox.scrollIntoView({behavior:"smooth"});
  }catch(e){alert(e.message);}
  btnBook.innerText="Book Now →";btnBook.disabled=false;};
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script></body></html>
