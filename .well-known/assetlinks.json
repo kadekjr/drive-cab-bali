@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.dekpericab.twa",
+        "sha256_cert_fingerprints": ["FA:F6:39:E9:D7:D4:B3:8B:1B:FB:D4:E0:38:34:11:A2:B8:9C:07:A1:E5:BA:61:D7:8C:31:BD:93:59:B7:86:8B"]
+      }
+    }]
