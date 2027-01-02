@@ -90,7 +90,7 @@ details{margin-top:8px}summary{cursor:pointer;font-weight:700;color:#2563eb}
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,deleteDoc,setDoc,getDoc,getDocs}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,EmailAuthProvider,reauthenticateWithCredential,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-const app=initializeApp({apiKey:"PASTE_API_KEY_DARI_FIREBASE",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"});
+const app=initializeApp({apiKey:"AIzaSyCawdJZ2VMOTVPyBa43eWTMTMOCcqG9Hls",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"});
 const db=getFirestore(app),auth=getAuth(app);
 onAuthStateChanged(auth,user=>{loginBox.style.display=user?"none":"block";adminContent.style.display=user?"block":"none";});
 window.adminLogin=async()=>{loginMsg.innerText="Memeriksa...";try{await signInWithEmailAndPassword(auth,adminEmail.value.trim(),adminPass.value);adminPass.value="";}catch(e){loginMsg.innerText="❌ "+e.code;}};
