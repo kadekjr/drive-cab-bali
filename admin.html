@@ -29,7 +29,7 @@ onAuthStateChanged(auth,user=>{
 window.adminLogin=async()=>{
  loginMsg.innerText="Memeriksa...";
  try{await signInWithEmailAndPassword(auth,adminEmail.value.trim(),adminPass.value);adminPass.value="";}
- catch(e)catch(e){loginMsg.innerText="❌ "+e.code;}
+ catch(e){loginMsg.innerText="❌ "+e.code;}
 };
 window.adminLogout=async()=>{await signOut(auth);location.reload();};
 window.changeAdminPassword=async()=>{
