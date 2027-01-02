@@ -1,218 +1,184 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DPC Driver</title>
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#000000">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="DPC">
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Driver DRIVE CAB</title>
 <link rel="icon" href="/logo.png" type="image/png">
-<link rel="apple-touch-icon" href="/icon-192.png">
-<style>body{font-family:Arial;margin:0;background:#0f2440;padding:16px}.card{background:#fff;border-radius:16px;padding:18px;margin:12px auto;max-width:520px}input,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}button{width:100%;padding:16px;border:0;border-radius:11px;background:#22c55e;color:#fff;font-weight:900;cursor:pointer;margin-top:8px;font-size:16px}.blue{background:#0ea5e9}.orange{background:#ea580c}.purple{background:#7c3aed}.red{background:#dc2626}#installBtn{background:#111;font-size:18px;padding:18px}label{font-size:13px;font-weight:700}.preview{width:100%;border-radius:12px;margin-top:8px;display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.step{background:#f1f5f9;padding:10px;border-radius:10px;font-weight:800;text-align:center;margin:10px 0}.smallLink{text-align:center;margin-top:16px;font-size:14px;color:#555}.smallLink a{color:#ea580c;font-weight:800;cursor:pointer}#regBox{display:none}.code{font-size:26px;font-weight:900;letter-spacing:3px;color:#9a3412}.photoBox{border:3px dashed #dc2626;background:#fef2f2;border-radius:12px;padding:14px;margin-top:10px;text-align:center}.photoBox b{color:#991b1b}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:12px auto}.tab{padding:14px;border-radius:12px;background:#1e3a5f;color:#fff;font-weight:900;text-align:center;cursor:pointer}.tab.active{background:#ea580c}.photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.photos img{width:100%;border-radius:10px}.timeline{font-size:13px;line-height:1.7;background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px}video{width:100%;min-height:240px;object-fit:cover;border-radius:12px;background:#000;display:none;margin-top:10px}.logo{text-align:center}.logo img{width:150px;height:150px;object-fit:contain}.waitBox{background:#fff7ed;border:2px solid #f59e0b;border-radius:12px;padding:12px;margin-top:10px;text-align:center;font-weight:800}.noShowBox{background:#fef2f2;border:3px solid #dc2626;border-radius:12px;padding:14px;margin-top:10px}.check{display:flex;gap:8px;align-items:center;font-weight:700;margin:8px 0}.check input{width:auto}.evidencePrev{display:flex;gap:8px;flex-wrap:wrap}.evidencePrev img{width:72px;height:56px;object-fit:cover;border-radius:8px}</style></head>
+<style>
+body{font-family:Arial;margin:0;background:#0b2340;padding:14px;color:#111827}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px auto;max-width:560px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+input,select,textarea{width:100%;box-sizing:border-box;padding:13px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+button{width:100%;padding:15px;border:0;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
+.orange{background:#ea580c;color:#fff}.green{background:#22c55e;color:#fff}.dark{background:#1e3a5f;color:#fff}.red{background:#dc2626;color:#fff}.ghost{background:#e5e7eb}
+.tabs{display:flex;gap:10px;max-width:560px;margin:0 auto}.tabs button{flex:1}
+.code{font-size:24px;font-weight:900;letter-spacing:1px;color:#9a3412}
+.statusBox{background:#eef4ff;border-radius:10px;padding:12px;text-align:center;font-weight:900;margin:10px 0}
+.timeline{background:#f8fafc;border-radius:10px;padding:10px;font-size:13px;line-height:1.8}
+.muted{color:#6b7280;font-size:13px}.msg{font-weight:700;margin-top:8px;text-align:center}
+#appBox,#registerBox{display:none}
+.logo{width:110px;height:110px;object-fit:contain;display:block;margin:0 auto}
+.photoPrev{width:100%;border-radius:12px;margin-top:8px}
+</style></head>
 <body>
-<div class="card" id="auth">
-<div id="loginBox"><div class="logo"><img src="/logo.png" alt="DPC"></div>
-<h2 style="text-align:center;margin:4px 0 0">DPC Driver</h2><p style="text-align:center;color:#666;margin-top:4px">DRIVE CAB BALI</p>
-<button id="installBtn" onclick="installApp()" style="display:none">📲 INSTALL DPC DI HP</button>
-<div id="iosHint" style="display:none;background:#fff7ed;border:1px solid #fed7aa;padding:10px;border-radius:10px;font-size:13px;text-align:center">🍎 iPhone: klik <b>Share ⬆️</b>, lalu <b>Add to Home Screen</b>, namanya <b>DPC</b></div>
-<label>No WhatsApp</label><input id="lwa" placeholder="+6281234567890"><label>Password</label><input id="lpass" type="password">
-<button class="blue" onclick="login()">MASUK LIHAT ORDER</button>
-<div class="smallLink">Belum punya akun? <a onclick="showRegister()">Daftar driver</a></div></div>
-<div id="regBox"><h2>🚕 Daftar Driver DPC</h2>
-<label>Nama Lengkap (sesuai SIM)</label><input id="rname"><label>No WhatsApp</label><input id="rwa" placeholder="+6281234567890">
-<label>Buat Password</label><input id="rpass" type="password" placeholder="Minimal 4 karakter">
-<label>Mobil</label><input id="rcar"><div class="grid"><div><label>Warna</label><input id="rcolor"></div><div><label>Tahun</label><input id="ryear" type="number"></div></div>
-<label>Plat Nomor</label><input id="rplate"><label>Foto SIM</label><input id="rsim" type="file" accept="image/*" capture="environment"><img id="simPreview" class="preview">
-<button onclick="register()">KIRIM PENDAFTARAN</button>
-<div class="smallLink">Sudah punya akun? <a onclick="showLogin()">Login</a></div></div>
-<div id="msg" style="font-weight:700;margin-top:12px;text-align:center"></div></div>
-<div id="jobs" style="max-width:520px;margin:auto"></div>
-<script>
-let simBase64="",lastLat=null,lastLng=null,uploading=false,camStream=null,cameraOpening=false,camType="",camBookingId="",camCode="",deferredInstall=null,evidencePhotos=[];
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(e=>console.log(e));
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;document.getElementById('installBtn').style.display="block";});
-window.addEventListener('appinstalled',()=>{document.getElementById('installBtn').style.display="none";alert("✅ DPC tersimpan di layar HP");});
-async function installApp(){
- if(deferredInstall){deferredInstall.prompt();const r=await deferredInstall.userChoice;if(r.outcome=='accepted')document.getElementById('installBtn').style.display="none";deferredInstall=null;}
- else alert("Klik menu ⋮ di Chrome kanan atas, lalu Install app / Tambahkan ke layar utama");
-}
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone)document.getElementById('iosHint').style.display="block";
-function showRegister(){loginBox.style.display="none";regBox.style.display="block";msg.innerText="";}
-function showLogin(){regBox.style.display="none";loginBox.style.display="block";}
-function compress(file,cb){const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,900/img.width);c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',0.7));};img.src=URL.createObjectURL(file);}
-rsim.addEventListener('change',e=>{if(e.target.files[0])compress(e.target.files[0],d=>{simBase64=d;simPreview.src=d;simPreview.style.display="block";});});
-function handleEvidence(input){
- evidencePhotos=[];
- const files=[...input.files].slice(0,4);
- if(!files.length)return;
- let done=0;
- files.forEach(f=>compress(f,d=>{evidencePhotos.push(d);done++;
-  if(done==files.length)document.getElementById('evidencePrev').innerHTML=evidencePhotos.map(p=>`<img src="${p}">`).join('')+`<div style="width:100%;font-weight:800">${evidencePhotos.length} foto bukti siap</div>`;
- }));
-}
-async function sha256(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');}
-async function openCamera(type,bookingId,code){
- camType=type;camBookingId=bookingId;camCode=code;cameraOpening=true;
- const statusEl=document.getElementById('camStatus');if(statusEl)statusEl.innerText="⏳ Membuka kamera...";
- try{
-  const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
-  camStream=stream;const video=document.getElementById('camVideo');
-  video.muted=true;video.playsInline=true;video.setAttribute('playsinline','');video.setAttribute('muted','');
-  video.srcObject=stream;video.style.display="block";
-  await new Promise(r=>{if(video.readyState>=2&&video.videoWidth)r();else{video.onloadedmetadata=()=>r();setTimeout(r,3000);}});
-  await video.play();
-  document.getElementById('btnOpenCam').style.display="none";document.getElementById('btnShot').style.display="block";
-  if(statusEl)statusEl.innerText="✅ Kamera siap, TAKE FOTO";
- }catch(e){cameraOpening=false;camStream=null;alert("Kamera error: "+e.message);if(window.forceRender)window.forceRender(true);}
-}
-async function takePhoto(){
- if(uploading)return;const video=document.getElementById('camVideo');
- if(!video||!video.videoWidth){alert("Gambar kamera belum masuk, tutup tab buka ulang");return;}
- uploading=true;
- try{
-  const scale=Math.min(1,1000/video.videoWidth);
-  const c=document.createElement('canvas');c.width=video.videoWidth*scale;c.height=video.videoHeight*scale;
-  const ctx=c.getContext('2d');ctx.drawImage(video,0,0,c.width,c.height);
-  const stamp="#"+camCode+" | "+new Date().toLocaleString('id-ID')+(lastLat?" | GPS "+lastLat.toFixed(5)+", "+lastLng.toFixed(5):" | GPS TIDAK ADA");
-  ctx.fillStyle="rgba(0,0,0,0.65)";ctx.fillRect(0,c.height-44,c.width,44);
-  ctx.fillStyle="#fff";ctx.font="bold 19px Arial";ctx.fillText(stamp,10,c.height-15);
-  const data=c.toDataURL('image/jpeg',0.72),hash=await sha256(data);
-  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;}
-  cameraOpening=false;const s=document.getElementById('camStatus');if(s)s.innerText="⏳ Mengupload foto...";
-  if(camType=='pickup')await window.confirmPickup(camBookingId,data,hash);
-  else await window.confirmDestination(camBookingId,data,hash);
- }catch(e){alert("Foto error: "+e.message);cameraOpening=false;}
- uploading=false;if(window.forceRender)window.forceRender(true);
-}
-if(localStorage.getItem("driverWa"))lwa.value=localStorage.getItem("driverWa");
-</script>
+<div class="card" id="loginBox"><img class="logo" src="/logo.png"><h2 style="text-align:center">Driver Login</h2>
+<input id="loginWa" inputmode="tel" placeholder="Nomor WhatsApp 08...">
+<input id="loginPass" type="password" placeholder="Password" onkeydown="if(event.key=='Enter')driverLogin()">
+<button class="orange" onclick="driverLogin()">LOGIN</button>
+<button class="ghost" onclick="showRegister()">Daftar driver</button>
+<div class="msg" id="loginMsg" style="color:#dc2626"></div></div>
+
+<div class="card" id="registerBox"><img class="logo" src="/logo.png"><h2 style="text-align:center">Daftar Driver</h2>
+<input id="regName" placeholder="Nama lengkap">
+<input id="regWa" inputmode="tel" placeholder="Nomor WhatsApp 08...">
+<input id="regPass" type="password" placeholder="Buat password, minimal 6 karakter">
+<input id="regCar" placeholder="Mobil, contoh Avanza">
+<input id="regColor" placeholder="Warna mobil">
+<input id="regYear" placeholder="Tahun mobil">
+<input id="regPlate" placeholder="Plat nomor">
+<label class="muted">Foto SIM</label><input id="regSim" type="file" accept="image/*">
+<button class="orange" onclick="driverRegister()">DAFTAR</button>
+<button class="ghost" onclick="showLogin()">Kembali ke Login</button>
+<div class="msg" id="regMsg"></div></div>
+
+<div id="appBox">
+<div class="card"><b id="helloName">Halo</b><div class="muted" id="helloCar"></div>
+<input id="searchCode" placeholder="🔎 Cari kode booking 8 digit" oninput="renderBookings()">
+<button class="ghost" onclick="driverLogout()">Keluar</button></div>
+<div class="tabs"><button id="tabActive" class="orange" onclick="setTab('active')">📋 BOOKING<br><span id="countActive">0 aktif</span></button>
+<button id="tabPast" class="dark" onclick="setTab('past')">⏱️ PAST BOOKING<br><span id="countPast">0 selesai</span></button></div>
+<div id="bookingList"></div>
+</div>
+
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import{getFirestore,collection,addDoc,query,where,onSnapshot,getDocs,doc,updateDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const db=getFirestore(initializeApp({apiKey:"AIzaSyCawdJZZVMOTPyBa43eWTMIMOCgQ9H1s",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"}));
-const GPS_EVERY_MS=120000;
-let myDriverId="",gpsTimer=null,gpsBookingId="",currentStatus="",activeBookings=[],pastBookings=[],currentTab="active",searchCode="",lastSignature="";
-const LABEL={assigned:"Order baru, belum start",on_the_way:"Menuju pickup, wajib foto dulu",arrived_pickup:"✅ I'M AT PICKUP, menunggu tamu",customer_picked_up:"🧳 CUSTOMER PICK UP, tamu sudah naik",customer_on_board:"🚗 RIDE PROGRESS, perjalanan jalan",no_show_reported:"🚨 NO SHOW dilaporkan, menunggu Admin",selesai:"✅ I'M AT DESTINATION, complete"};
-function jam(ts){return ts?new Date(ts).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):"-";}
-function jamSaja(ts){return new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});}
-function waitMinutes(b){return b.trip=="airport-hotel"?90:30;}
-function noShowAt(b){const t=new Date(b.date).getTime();return isNaN(t)?null:t+waitMinutes(b)*60000;}
-window.register=async()=>{const driverName=rname.value.trim(),wa=rwa.value.trim().replace(/\s/g,''),pass=rpass.value;
- if(!driverName||!/^\+\d{9,15}$/.test(wa)||pass.length<4||!rcar.value||!rcolor.value||!ryear.value||!simBase64)return alert("Lengkapi semua data + foto SIM");
- const cek=await getDocs(query(collection(db,"drivers"),where("wa","==",wa)));if(!cek.empty)return alert("Nomor sudah terdaftar");
- await addDoc(collection(db,"drivers"),{name:driverName,wa,password:pass,car:rcar.value,color:rcolor.value,year:ryear.value,plate:rplate.value,simPhoto:simBase64,status:"pending",createdAt:serverTimestamp()});
- lwa.value=wa;localStorage.setItem("driverWa",wa);showLogin();msg.innerText="✅ Terkirim, tunggu Admin terima.";};
-window.login=async()=>{const wa=lwa.value.trim().replace(/\s/g,''),pass=lpass.value;
- if(!wa||!pass)return msg.innerText="Isi nomor WhatsApp dan password";
- const s=await getDocs(query(collection(db,"drivers"),where("wa","==",wa)));
- if(s.empty)return msg.innerText="❌ Nomor belum terdaftar";
- const docSnap=s.docs[0],d=docSnap.data();myDriverId=docSnap.id;
- if(!d.password)await updateDoc(doc(db,"drivers",myDriverId),{password:pass});
- else if(d.password!==pass)return msg.innerText="❌ Password salah";
- if(d.status!="approved")return msg.innerText=d.status=="pending"?"⏳ Masih dicek Admin":"❌ Ditolak Admin";
- localStorage.setItem("driverWa",wa);auth.style.display="none";
- jobs.innerHTML=`<div class=card><b>Halo ${d.name}</b><br>${d.car} • ${d.color} • ${d.year} • ${d.plate}
- <input placeholder="🔎 Cari kode booking 8 digit" inputmode="numeric" oninput="doSearch(this.value)" style="margin-top:12px"></div>
- <div class=tabs><div class="tab active" id="tabActive" onclick="setTab('active')">📋 BOOKING<br><span id="countActive"></span></div>
- <div class="tab" id="tabPast" onclick="setTab('past')">🕘 PAST BOOKING<br><span id="countPast"></span></div></div><div id=list></div>`;
- onSnapshot(query(collection(db,"bookings"),where("driver","==",d.name),where("status","in",["assigned","on_the_way","arrived_pickup","customer_picked_up","customer_on_board","no_show_reported"])),snap=>{activeBookings=snap.docs;render();});
- onSnapshot(query(collection(db,"bookings"),where("driver","==",d.name),where("status","==","selesai")),snap=>{pastBookings=snap.docs.sort((a,b)=>(b.data().completedAt||0)-(a.data().completedAt||0));render();});
- setInterval(()=>render(true),60000); // cek tiap menit, tombol No Show muncul sendiri
+import{getFirestore,collection,query,where,onSnapshot,doc,updateDoc,setDoc,getDoc,getDocs,addDoc,deleteField}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import{getAuth,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyCawdJZ2VMOTVPyBa43eWTMTMOCcqG9Hls",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"});
+const db=getFirestore(app),auth=getAuth(app);
+let me=null,myId=null,bookings=[],tab="active",watchId=null,lastTrack=0;
+const waDigits=w=>{let d=String(w||"").replace(/\D/g,"");if(d.startsWith("62"))d="0"+d.slice(2);if(!d.startsWith("0"))d="0"+d;return d;};
+const waEmail=w=>waDigits(w)+"@driver.drivecab.app";
+window.showRegister=()=>{loginBox.style.display="none";registerBox.style.display="block";};
+window.showLogin=()=>{registerBox.style.display="none";loginBox.style.display="block";};
+function compress(file,max=900){return new Promise(res=>{if(!file)return res("");
+ const img=new Image();img.onload=()=>{const s=Math.min(1,max/img.width);const c=document.createElement("canvas");
+ c.width=img.width*s;c.height=img.height*s;c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+ res(c.toDataURL("image/jpeg",0.72));};img.src=URL.createObjectURL(file);});}
+async function hashText(t){const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+ return[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+function gps(){return new Promise(res=>navigator.geolocation?navigator.geolocation.getCurrentPosition(
+ p=>res({lat:p.coords.latitude,lng:p.coords.longitude}),()=>res({lat:null,lng:null}),{timeout:8000,enableHighAccuracy:true}):res({lat:null,lng:null}));}
+window.driverRegister=async()=>{try{
+ if(regPass.value.length<6)return regMsg.innerText="❌ Password minimal 6 karakter";
+ regMsg.innerText="Mendaftarkan...";
+ const cred=await createUserWithEmailAndPassword(auth,waEmail(regWa.value),regPass.value);
+ const sim=await compress(regSim.files[0]);
+ await setDoc(doc(db,"drivers",cred.user.uid),{uid:cred.user.uid,name:regName.value.trim(),wa:waDigits(regWa.value),
+ car:regCar.value.trim(),color:regColor.value.trim(),year:regYear.value.trim(),plate:regPlate.value.trim(),
+ simPhoto:sim,status:"pending",createdAt:Date.now()});
+ regMsg.innerText="✅ Terdaftar, tunggu diterima Admin";
+}catch(e){regMsg.innerText=e.code=="auth/email-already-in-use"?"❌ Nomor WA ini sudah terdaftar, silakan Login":"❌ "+e.code;}};
+window.driverLogin=async()=>{
+ const wa=waDigits(loginWa.value),pass=loginPass.value;
+ loginMsg.innerText="Memeriksa...";
+ try{await signInWithEmailAndPassword(auth,waEmail(wa),pass);return;}catch(e){}
+ // Migrasi driver lama: cocokkan password lama sekali, lalu buatkan akun Auth
+ try{
+  const snap=await getDocs(query(collection(db,"drivers"),where("wa","==",wa)));
+  const old=snap.docs.find(d=>d.data().password&&d.data().password===pass);
+  if(!old){loginMsg.innerText="❌ WA atau password salah";return;}
+  let newPass=pass;
+  if(pass.length<6){newPass=prompt("Password lama terlalu pendek. Buat password baru minimal 6 karakter:")||"";
+   if(newPass.length<6){loginMsg.innerText="❌ Password baru minimal 6 karakter";return;}}
+  const cred=await createUserWithEmailAndPassword(auth,waEmail(wa),newPass);
+  await updateDoc(doc(db,"drivers",old.id),{uid:cred.user.uid,password:deleteField()});
+  loginMsg.innerText="✅ Akun login dibuat";
+ }catch(e){loginMsg.innerText="❌ "+e.code;}
 };
-window.doSearch=v=>{searchCode=v.trim();render(true);};
-window.setTab=t=>{currentTab=t;const a=document.getElementById('tabActive'),p=document.getElementById('tabPast');if(a)a.classList.toggle('active',t=='active');if(p)p.classList.toggle('active',t=='past');render(true);};
-function match(b){return !searchCode||String(b.bookingCode||'').includes(searchCode)||(b.name||'').toLowerCase().includes(searchCode.toLowerCase());}
-function cameraBox(type,id,code,title){
- return `<div class=photoBox><b>⛔ ${title}</b><br><small>Take foto langsung dari kamera app dulu, baru bisa lanjut</small>
- <video id=camVideo playsinline muted autoplay></video><img id=camPreview class=preview>
- <button id=btnOpenCam class=red onclick="openCamera('${type}','${id}','${code}')">📸 BUKA KAMERA</button>
- <button id=btnShot style="display:none" onclick="takePhoto()">📷 TAKE FOTO & UPLOAD</button>
- <div id=camStatus style="font-weight:800;margin-top:8px"></div></div>`;
-}
-function noShowSection(b,id){
- const at=noShowAt(b),mins=waitMinutes(b);
- if(!at)return "";
- if(Date.now()<at){
-  const sisa=Math.ceil((at-Date.now())/60000);
-  return `<div class=waitBox>⏳ Waktu tunggu ${mins} menit<br>Bisa report No Show jam ${jamSaja(at)}<br><small>Sisa ${sisa} menit, tetap hubungi tamu</small></div>`;
- }
- return `<div class=noShowBox><b style="color:#991b1b">🚨 WAKTU TUNGGU ${mins} MENIT HABIS</b><br>
- <small>Upload semua bukti, minimal 2 foto: papan nama, lokasi tunggu, screenshot WA / telepon tamu</small>
- <input type=file accept="image/*" multiple onchange="handleEvidence(this)">
- <div id=evidencePrev class=evidencePrev></div>
- <textarea id=noShowNote rows=3 placeholder="Catatan: sudah WA jam..., telepon tidak diangkat, tunggu di..."></textarea>
- <label class=check><input type=checkbox id=chkWa> Sudah WhatsApp tamu</label>
- <label class=check><input type=checkbox id=chkCall> Sudah telepon tamu</label>
- <button class=red onclick="reportNoShow('${id}')">🚨 REPORT CUSTOMER NO SHOW</button></div>`;
-}
-function signature(){
- const pack=arr=>arr.map(x=>{const b=x.data();return [x.id,b.status,b.bookingCode,b.name,b.price,b.startedAt,b.arrivedPickupAt,b.pickedUpAt,b.rideProgressAt,b.completedAt,b.pickupPhoto?1:0,b.destinationPhoto?1:0].join(':');}).join('|');
- return currentTab+"#"+searchCode+"#"+pack(activeBookings)+"#"+pack(pastBookings);
-}
-function render(force){
- const listEl=document.getElementById('list');
- if(!listEl||uploading||camStream||cameraOpening)return;
- if(document.activeElement&&document.activeElement.id=="noShowNote")return;
- const sig=signature();if(!force&&sig===lastSignature)return;lastSignature=sig;
- const scrollY=window.scrollY;
- document.getElementById('countActive').innerText=activeBookings.length+" aktif";
- document.getElementById('countPast').innerText=pastBookings.length+" selesai";
- const data=(currentTab=='active'?activeBookings:pastBookings).filter(x=>match(x.data()));
- let html=data.length?"":`<div class=card>Belum ada booking</div>`;
- data.forEach(x=>{const b=x.data(),id=x.id,code=b.bookingCode||'--------';let btn="";
-  if(currentTab=='active'){currentStatus=b.status;
-   if(b.status=="assigned")btn=`<button class=orange onclick="setStatus('${id}','on_the_way')">▶️ START BOOKING</button>`;
-   if(b.status=="on_the_way")btn=cameraBox('pickup',id,code,"TAKE FOTO DULU → I'M AT PICKUP");
-   if(b.status=="arrived_pickup")btn=`<button onclick="setStatus('${id}','customer_picked_up')">🧳 CUSTOMER PICK UP<br><small>Tamu sudah naik mobil</small></button>`+noShowSection(b,id);
-   if(b.status=="customer_picked_up")btn=`<button class=purple onclick="setStatus('${id}','customer_on_board')">🚗 RIDE PROGRESS<br><small>Mulai perjalanan ke tujuan</small></button>`;
-   if(b.status=="customer_on_board")btn=cameraBox('destination',id,code,"TAKE FOTO DULU → I'M AT DESTINATION");
-   if(b.status=="no_show_reported")btn=`<div class=waitBox>🚨 Laporan No Show terkirim ${jam(b.noShowReportedAt)}<br>⏳ Menunggu persetujuan Admin<br><small>Jangan tinggalkan lokasi sebelum Admin setujui</small></div>`;
-  }
-  html+=`<div class=card><div class=code>#${code}</div><b>${b.name}</b> <b>${b.name}</b><br><br>${b.route} • ${b.vehicle}<br>${b.hotel||''}<br>${b.date} | ${b.flight||''}
-  <div class=step>${LABEL[b.status]||b.status}</div>
-  <div class=timeline>▶️ Start: ${jam(b.startedAt)}<br>📍 I'm at pickup: ${jam(b.arrivedPickupAt)}<br>🧳 Customer pick up: ${jam(b.pickedUpAt)}<br>🚗 Ride progress: ${jam(b.rideProgressAt)}<br>🏁 I'm at destination: ${jam(b.arrivedDestinationAt)}</div>
-  <div class=photos><div>${b.pickupPhoto?`<small><b>Foto Pickup</b></small><img src="${b.pickupPhoto}">`:""}</div><div>${b.destinationPhoto?`<small><b>Foto Destination</b></small><img src="${b.destinationPhoto}">`:""}</div></div>
-  <div id="loc-${id}" style="color:green;font-weight:700">${b.lat&&currentTab=='active'?"📍 GPS aktif, update tiap 2 menit":""}</div>
-  ${currentTab=='active'?`<a href="https://wa.me/${b.wa_tamu.replace(/\D/g,'')}" target=_blank><button>WA TAMU</button></a>${btn}`:""}</div>`;
-  if(currentTab=='active'&&b.status!="assigned")startGPS(id);
- });
- listEl.innerHTML=html;window.scrollTo(0,scrollY);
-}
-window.forceRender=render;
+window.driverLogout=async()=>{if(watchId)navigator.geolocation.clearWatch(watchId);await signOut(auth);location.reload();};
+onAuthStateChanged(auth,async user=>{
+ if(!user){loginBox.style.display="block";appBox.style.display="none";return;}
+ const snap=await getDocs(query(collection(db,"drivers"),where("uid","==",user.uid)));
+ if(snap.empty){loginMsg.innerText="❌ Data driver tidak ditemukan, hubungi Admin";await signOut(auth);return;}
+ myId=snap.docs[0].id;me=snap.docs[0].data();
+ if(me.status!="approved"){loginBox.style.display="block";appBox.style.display="none";
+  loginMsg.innerText=me.status=="pending"?"⏳ Akun kamu menunggu diterima Admin":"❌ Akun kamu tidak aktif, hubungi Admin";
+  await signOut(auth);return;}
+ loginBox.style.display="none";registerBox.style.display="none";appBox.style.display="block";
+ helloName.innerText="Halo "+me.name;
+ helloCar.innerText=[me.car,me.color,me.year,me.plate].filter(Boolean).join(" • ");
+ onSnapshot(query(collection(db,"bookings"),where("driverUid","==",user.uid)),s=>{bookings=s.docs;renderBookings();startTracking();});
+});
+window.setTab=t=>{tab=t;tabActive.className=t=="active"?"orange":"dark";tabPast.className=t=="past"?"orange":"dark";renderBookings();};
+function jam(ts){return ts?new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):"-";}
+const STATUS_TEXT={assigned:"Order baru, belum start",on_the_way:"Menuju lokasi jemput",arrived_pickup:"Sudah di lokasi jemput, menunggu tamu",
+customer_picked_up:"Tamu sudah pick up",customer_on_board:"Ride progress, menuju tujuan",no_show_reported:"Laporan No Show menunggu Admin",
+no_show_approved:"No Show disetujui Admin",selesai:"Selesai"};
+window.renderBookings=()=>{
+ const q=searchCode.value.trim();
+ const done=b=>["selesai","no_show_approved"].includes(b.status);
+ const mine=bookings.filter(d=>!q||String(d.data().bookingCode||"").includes(q));
+ const active=mine.filter(d=>!done(d.data())),past=mine.filter(d=>done(d.data()));
+ countActive.innerText=active.length+" aktif";countPast.innerText=past.length+" selesai";
+ const rows=(tab=="active"?active:past).sort((a,b)=>String(a.data().date).localeCompare(String(b.data().date)));
+ bookingList.innerHTML=rows.length?rows.map(d=>{const b=d.data(),id=d.id;
+  const waTamu=String(b.wa_tamu||"").replace(/\D/g,"").replace(/^0/,"62");
+  let btn="";
+  if(b.status=="assigned")btn=`<button class="orange" onclick="setStatus('${id}','on_the_way','startedAt')">▶️ START BOOKING</button>`;
+  else if(b.status=="on_the_way")btn=`<button class="orange" onclick="setStatus('${id}','arrived_pickup','arrivedPickupAt')">📍 I'M AT PICKUP</button>`;
+  else if(b.status=="arrived_pickup")btn=`
+   <label class="muted">Foto lokasi jemput, wajib sebelum Pick Up</label>
+   <input type="file" accept="image/*" capture="environment" onchange="uploadPhoto('${id}','pickup',this)">
+   ${b.pickupPhoto?`<img class="photoPrev" src="${b.pickupPhoto}">`:""}
+   <button class="orange" onclick="pickUp('${id}')">🧳 CUSTOMER PICK UP</button>
+   <button class="red" onclick="toggleNoShow('${id}')">🚨 CUSTOMER NO SHOW</button>
+   <div id="ns-${id}" style="display:none"><textarea id="nsNote-${id}" placeholder="Catatan: sudah tunggu berapa lama, tamu dihubungi?"></textarea>
+   <label class="muted">Foto bukti, bisa pilih beberapa</label>
+   <input type="file" accept="image/*" capture="environment" multiple id="nsFiles-${id}">
+   <button class="red" onclick="reportNoShow('${id}')">KIRIM LAPORAN NO SHOW</button></div>`;
+  else if(b.status=="customer_picked_up")btn=`<button class="orange" onclick="setStatus('${id}','customer_on_board','rideProgressAt')">🚗 RIDE PROGRESS</button>`;
+  else if(b.status=="customer_on_board")btn=`
+   <label class="muted">Foto lokasi tujuan, wajib sebelum selesai</label>
+   <input type="file" accept="image/*" capture="environment" onchange="uploadPhoto('${id}','destination',this)">
+   ${b.destinationPhoto?`<img class="photoPrev" src="${b.destinationPhoto}">`:""}
+   <button class="green" onclick="finishTrip('${id}')">🏁 I'M AT DESTINATION</button>`;
+  return `<div class="card"><span class="code">#${b.bookingCode||'--------'}</span>
+  <div><b>${b.name||'-'} - $${b.price||0} USD</b></div>
+  <div>${b.route||''} • ${b.vehicle||''}</div><div>${b.hotel||''}</div>
+  <div>${b.date||''} | ${b.flight||''}</div>
+  <div class="statusBox">${STATUS_TEXT[b.status]||b.status}</div>
+  <div class="timeline">▶️ Start: ${jam(b.startedAt)}<br>📍 I'm at pickup: ${jam(b.arrivedPickupAt)}<br>🧳 Customer pick up: ${jam(b.pickedUpAt)}<br>🚗 Ride progress: ${jam(b.rideProgressAt)}<br>🏁 I'm at destination: ${jam(b.arrivedDestinationAt)}</div>
+  ${waTamu?`<button class="green" onclick="window.open('https://wa.me/${waTamu}')">WA TAMU</button>`:""}${btn}</div>`;}).join("")
+ :`<div class="card" style="text-align:center">Tidak ada booking</div>`;
+};
+window.setStatus=async(id,status,field)=>{const g=await gps();
+ await updateDoc(doc(db,"bookings",id),{status,[field]:Date.now(),lat:g.lat,lng:g.lng,locationUpdatedAt:Date.now()});};
+window.uploadPhoto=async(id,kind,input)=>{const file=input.files[0];if(!file)return;
+ const photo=await compress(file),g=await gps(),h=await hashText(photo);
+ const data=kind=="pickup"
+  ?{pickupPhoto:photo,pickupPhotoHash:h,pickupPhotoSource:"in-app-camera",pickupLat:g.lat,pickupLng:g.lng,pickupPhotoAt:Date.now()}
+  :{destinationPhoto:photo,destinationPhotoHash:h,destinationPhotoSource:"in-app-camera",destinationLat:g.lat,destinationLng:g.lng,destinationPhotoAt:Date.now()};
+ await updateDoc(doc(db,"bookings",id),data);alert("✅ Foto tersimpan");};
+window.pickUp=async id=>{const s=await getDoc(doc(db,"bookings",id));
+ if(!s.data().pickupPhoto)return alert("Foto lokasi jemput dulu");
+ await setStatus(id,"customer_picked_up","pickedUpAt");};
+window.finishTrip=async id=>{const s=await getDoc(doc(db,"bookings",id));
+ if(!s.data().destinationPhoto)return alert("Foto lokasi tujuan dulu");
+ const g=await gps();
+ await updateDoc(doc(db,"bookings",id),{status:"selesai",arrivedDestinationAt:Date.now(),completedAt:Date.now(),lat:g.lat,lng:g.lng,locationUpdatedAt:Date.now()});};
+window.toggleNoShow=id=>{const el=document.getElementById("ns-"+id);el.style.display=el.style.display=="none"?"block":"none";};
 window.reportNoShow=async id=>{
- if(evidencePhotos.length<2)return alert("Upload minimal 2 foto bukti dulu");
- const note=document.getElementById('noShowNote').value.trim();
- if(!note)return alert("Isi catatan dulu");
- if(!document.getElementById('chkWa').checked||!document.getElementById('chkCall').checked)return alert("Centang sudah WA dan sudah telepon tamu");
- if(!confirm("Kirim laporan No Show ke Admin?"))return;
- await updateDoc(doc(db,"bookings",id),{status:"no_show_reported",noShowReportedAt:Date.now(),noShowEvidence:evidencePhotos,noShowNote:note,noShowLat:lastLat,noShowLng:lastLng});
- evidencePhotos=[];alert("✅ Laporan terkirim, tunggu persetujuan Admin");render(true);
-};
-function saveGPS(bookingId){
- if(!navigator.geolocation)return;
- navigator.geolocation.getCurrentPosition(async pos=>{
-  lastLat=pos.coords.latitude;lastLng=pos.coords.longitude;const now=Date.now();
-  await updateDoc(doc(db,"bookings",bookingId),{lat:lastLat,lng:lastLng,locationUpdatedAt:now});
-  if(myDriverId)await updateDoc(doc(db,"drivers",myDriverId),{lat:lastLat,lng:lastLng,locationUpdatedAt:now});
-  await addDoc(collection(db,"bookings",bookingId,"track"),{lat:lastLat,lng:lastLng,t:now,status:currentStatus});
-  const el=document.getElementById('loc-'+bookingId);
-  if(el)el.innerText="📍 GPS tersimpan "+new Date(now).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+", update lagi 2 menit";
- },err=>console.log(err),{enableHighAccuracy:true,maximumAge:30000,timeout:20000});
+ const files=[...document.getElementById("nsFiles-"+id).files];
+ if(!files.length)return alert("Lampirkan minimal 1 foto bukti");
+ const evidence=[];for(const f of files.slice(0,4))evidence.push(await compress(f));
+ await updateDoc(doc(db,"bookings",id),{status:"no_show_reported",noShowReportedAt:Date.now(),
+ noShowNote:document.getElementById("nsNote-"+id).value,noShowEvidence:evidence});
+ alert("Laporan terkirim, tunggu keputusan Admin");};
+function startTracking(){
+ const running=bookings.find(d=>["on_the_way","arrived_pickup","customer_picked_up","customer_on_board"].includes(d.data().status));
+ if(!running||watchId||!navigator.geolocation)return;
+ watchId=navigator.geolocation.watchPosition(async p=>{
+  const now=Date.now();if(now-lastTrack<15000)return;lastTrack=now;
+  const lat=p.coords.latitude,lng=p.coords.longitude;
+  try{await updateDoc(doc(db,"bookings",running.id),{lat,lng,locationUpdatedAt:now});
+  await addDoc(collection(db,"bookings",running.id,"track"),{lat,lng,t:now});
+  await updateDoc(doc(db,"drivers",myId),{lat,lng,locationUpdatedAt:now});}catch(e){}
+ },()=>{},{enableHighAccuracy:true});
 }
-function startGPS(bookingId){
- if(gpsTimer&&gpsBookingId==bookingId)return;
- if(gpsTimer)clearInterval(gpsTimer);
- gpsBookingId=bookingId;saveGPS(bookingId);
- gpsTimer=setInterval(()=>saveGPS(bookingId),GPS_EVERY_MS);
-}
-function stopGPS(){if(gpsTimer){clearInterval(gpsTimer);gpsTimer=null;}gpsBookingId="";}
-window.setStatus=async(id,status)=>{currentStatus=status;
- const field={on_the_way:"startedAt",customer_picked_up:"pickedUpAt",customer_on_board:"rideProgressAt"}[status];
- await updateDoc(doc(db,"bookings",id),{status,[field]:Date.now()});
- if(status=="on_the_way"){stopGPS();alert("Izinkan lokasi, jangan tutup halaman ini. GPS diambil tiap 2 menit.");startGPS(id);}};
-window.confirmPickup=async(id,data,hash)=>{
- await updateDoc(doc(db,"bookings",id),{status:"arrived_pickup",arrivedPickupAt:Date.now(),pickupPhoto:data,pickupPhotoHash:hash,pickupLat:lastLat,pickupLng:lastLng,pickupPhotoSource:"in-app-camera"});
- currentStatus="arrived_pickup";};
-window.confirmDestination=async(id,data,hash)=>{
- await updateDoc(doc(db,"bookings",id),{status:"selesai",arrivedDestinationAt:Date.now(),completedAt:Date.now(),destinationPhoto:data,destinationPhotoHash:hash,destinationLat:lastLat,destinationLng:lastLng,destinationPhotoSource:"in-app-camera"});
- stopGPS();currentTab="past";};
 </script></body></html>
