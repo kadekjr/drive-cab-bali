@@ -92,7 +92,12 @@ import{getFirestore,collection,query,orderBy,onSnapshot,doc,updateDoc,deleteDoc,
 import{getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,EmailAuthProvider,reauthenticateWithCredential,updatePassword}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 const app=initializeApp({apiKey:"AIzaSyCawdJZ2VMOTVPyBa43eWTMTMOCcqG9Hls",authDomain:"drivercab-bali.firebaseapp.com",projectId:"drivercab-bali",storageBucket:"drivercab-bali.firebasestorage.app",messagingSenderId:"554546195263",appId:"1:554546195263:web:f14b188070eb9aa005c18a"});
 const db=getFirestore(app),auth=getAuth(app);
-onAuthStateChanged(auth,user=>{loginBox.style.display=user?"none":"block";adminContent.style.display=user?"block":"none";});
+let started=false;
+onAuthStateChanged(auth,user=>{
+ loginBox.style.display=user?"none":"block";
+ adminContent.style.display=user?"block":"none";
+ if(user&&!started){started=true;startListeners();loadPrices();}
+});
 window.adminLogin=async()=>{loginMsg.innerText="Memeriksa...";try{await signInWithEmailAndPassword(auth,adminEmail.value.trim(),adminPass.value);adminPass.value="";}catch(e){loginMsg.innerText="❌ "+e.code;}};
 window.adminLogout=async()=>{await signOut(auth);location.reload();};
 window.changeAdminPassword=async()=>{try{
@@ -126,7 +131,7 @@ async function saveAll(){document.querySelectorAll('#priceBox input').forEach(i=
 window.savePrices=async()=>{await saveAll();msg.innerText="✅ Tersimpan";};
 window.addArea=async()=>{const a=newArea.value.trim();if(!a||AREAS.includes(a))return alert("Area kosong/sudah ada");AREAS.push(a);newArea.value="";renderPrices();await saveAll();};
 window.delArea=async a=>{if(confirm("Hapus "+a+"?")){AREAS=AREAS.filter(x=>x!=a);renderPrices();await saveAll();}};
-(async()=>{const s=await getDoc(doc(db,"settings","pricesTrip"));if(s.exists()){PRICES=s.data().prices||PRICES;AREAS=s.data().areas||AREAS;}renderPrices();})();
+async function loadPrices(){const s=await getDoc(doc(db,"settings","pricesTrip"));if(s.exists()){PRICES=s.data().prices||PRICES;AREAS=s.data().areas||AREAS;}renderPrices();}
 function pickupTime(b){
  const raw=b.pickupDateTime||b.datetime||b.dateTime||(b.date&&b.time?b.date+"T"+b.time:b.date)||"";
  let t=Date.parse(String(raw).replace(" ","T"));
@@ -174,8 +179,12 @@ function renderSummary(){
  if(nPend)att.push(`⏳ ${nPend} driver pending menunggu diterima`);
  attention.innerHTML=att.length?att.join("<br>"):"✅ Tidak ada yang perlu perhatian";
 }
-onSnapshot(collection(db,"drivers"),snap=>{driverDocs=snap.docs;renderDrivers();renderBookings();renderSummary();});
-onSnapshot(query(collection(db,"bookings"),orderBy("createdAt","desc")),snap=>{bookings=snap.docs;renderBookings();renderSummary();});
+function startListeners(){
+ onSnapshot(collection(db,"drivers"),snap=>{driverDocs=snap.docs;renderDrivers();renderBookings();renderSummary();},
+  err=>{attention.innerText="❌ "+err.code;});
+ onSnapshot(query(collection(db,"bookings"),orderBy("createdAt","desc")),snap=>{bookings=snap.docs;renderBookings();renderSummary();},
+  err=>{attention.innerText="❌ "+err.code;});
+}
 window.renderDrivers=()=>{
  const q=(searchDriver.value||"").toLowerCase(),f=filterDriver.value;
  const rows=driverDocs.filter(d=>{const x=d.data();
